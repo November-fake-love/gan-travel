@@ -8,7 +8,7 @@
       </el-select>
       <span class="tip">共 {{ spots.length }} 个景点，点击标记查看详情</span>
     </div>
-    <MapContainer :spots="spots" :zoom="cityCode ? 12 : 4" />
+    <MapContainer :spots="spots" :zoom="cityCode ? 14 : 4" />
   </div>
 </template>
 

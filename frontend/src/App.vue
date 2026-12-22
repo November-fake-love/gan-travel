@@ -1,7 +1,7 @@
 <template>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand" @click="$router.push('/')">赣游记</div>
+      <div class="brand" @click="$router.push('/')">环球文旅</div>
       <el-menu mode="horizontal" :router="true" :default-active="$route.path"
                class="nav-menu" ellipsis="false">
         <el-menu-item index="/">首页</el-menu-item>

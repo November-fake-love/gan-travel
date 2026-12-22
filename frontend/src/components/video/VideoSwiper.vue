@@ -81,14 +81,28 @@ const likedMap = reactive({})
 const commentVideo = ref(null)
 const comments = ref([])
 const commentText = ref('')
+// 切换锁：过渡动画期间忽略后续滚轮，避免一次滚动连跳多页造成卡顿
+const isSwitching = ref(false)
 
 function onWheel(e) {
+  if (isSwitching.value) {
+    return
+  }
+  let next = index.value
   if (e.deltaY > 0) {
     // 边界限制在最后一条，不再无限下滑到空白
-    index.value = Math.min(index.value + 1, props.videos.length - 1)
+    next = Math.min(index.value + 1, props.videos.length - 1)
   } else {
-    index.value = Math.max(index.value - 1, 0)
+    next = Math.max(index.value - 1, 0)
   }
+  if (next === index.value) {
+    return
+  }
+  index.value = next
+  isSwitching.value = true
+  setTimeout(() => {
+    isSwitching.value = false
+  }, 450)
 }
 
 function likeCount(video) {
