@@ -23,3 +23,28 @@ def like(video_id):
     if result is None:
         return jsonify({'error': 'not found'}), 404
     return jsonify(result)
+
+
+@videos_bp.route('/<int:video_id>/comments', methods=['GET'])
+def comments(video_id):
+    return jsonify(feed_service.list_comments(video_id))
+
+
+@videos_bp.route('/<int:video_id>/comments', methods=['POST'])
+def add_comment(video_id):
+    data = request.get_json(force=True)
+    content = (data.get('content') or '').strip()
+    if not content:
+        return jsonify({'error': '内容不能为空'}), 400
+    result = feed_service.add_comment(video_id, content)
+    if result is None:
+        return jsonify({'error': 'not found'}), 404
+    return jsonify(result), 201
+
+
+@videos_bp.route('/<int:video_id>/favorite', methods=['POST'])
+def favorite(video_id):
+    result = feed_service.toggle_favorite(video_id)
+    if result is None:
+        return jsonify({'error': 'not found'}), 404
+    return jsonify(result)

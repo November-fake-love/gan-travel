@@ -14,8 +14,17 @@ export const planIntercity = (start, goal) =>
 
 export const getReviews = (spotId) => request.get(`/reviews/${spotId}`)
 export const postReview = (data) => request.post('/reviews', data)
+export const likeReview = (id) => request.post(`/reviews/${id}/like`)
+export const deleteReview = (id) => request.delete(`/reviews/${id}`)
 
 export const getVideoFeed = (limit = 10) =>
   request.get('/videos/feed', { params: { limit } })
 export const getTopVideos = (k = 5) =>
   request.get('/videos/top', { params: { k } })
+export const likeVideo = (id) => request.post(`/videos/${id}/like`)
+export const favoriteVideo = (id) =>
+  request.post(`/videos/${id}/favorite`)
+export const getVideoComments = (id) =>
+  request.get(`/videos/${id}/comments`)
+export const postVideoComment = (id, content) =>
+  request.post(`/videos/${id}/comments`, { content })

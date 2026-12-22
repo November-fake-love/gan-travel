@@ -112,12 +112,40 @@ SPOTS = {
     ],
 }
 
-# 演示视频（url 为占位静态资源，可替换为真实 mp4）
+# 演示视频：url 为抖音旅游主题链接（点击跳转抖音，国内可访问、主题相关）
+# 若后续有具体抖音视频 ID，可替换为 https://www.douyin.com/video/<id>
 VIDEOS = [
-    ('南昌城市天际线', '/static/videos/nanchang.mp4', 'nanchang'),
-    ('外滩夜景延时', '/static/videos/bund.mp4', 'shanghai'),
-    ('洪崖洞魔幻夜景', '/static/videos/hongyadong.mp4', 'chongqing'),
-    ('西湖烟雨', '/static/videos/westlake.mp4', 'hangzhou'),
-    ('埃菲尔铁塔日落', '/static/videos/eiffel.mp4', 'paris'),
-    ('曼哈顿航拍', '/static/videos/manhattan.mp4', 'newyork'),
+    ('南昌城市天际线', 'https://www.douyin.com/search/南昌旅游攻略', 'nanchang'),
+    ('外滩夜景延时', 'https://www.douyin.com/search/上海外滩夜景', 'shanghai'),
+    ('洪崖洞魔幻夜景', 'https://www.douyin.com/search/重庆洪崖洞', 'chongqing'),
+    ('西湖烟雨', 'https://www.douyin.com/search/杭州西湖', 'hangzhou'),
+    ('埃菲尔铁塔日落', 'https://www.douyin.com/search/巴黎埃菲尔铁塔', 'paris'),
+    ('曼哈顿航拍', 'https://www.douyin.com/search/纽约曼哈顿', 'newyork'),
+]
+
+# 演示用户（用户名即中文昵称, 简介）
+SEED_USERS = [
+    ('背包客阿明', '走过三十城的背包客'),
+    ('小鹿旅行', '世界那么大，我想去看看'),
+    ('美食老王', '一路吃遍天下'),
+]
+
+# 初始点评：(城市code, 景点名, [根点评...])
+# 根点评: (作者, 内容, 评分, 点赞, [回复(作者, 内容)...])
+REVIEW_SEED = [
+    ('nanchang', '滕王阁', [
+        ('背包客阿明', '落霞与孤鹜齐飞，秋水共长天一色，登临滕王阁才懂这句诗的意境。', 5, 18,
+         [('小鹿旅行', '同意！夜景灯光秀配上江景绝了。')]),
+        ('美食老王', '建筑本身很有历史感，每层都有不同主题的展陈。', 4, 6, []),
+    ]),
+    ('paris', '埃菲尔铁塔', [
+        ('小鹿旅行', '日落时分登顶，整个巴黎镀上一层金色，太浪漫了。', 5, 24,
+         [('背包客阿明', '建议提前网上订票，能省不少排队时间。')]),
+    ]),
+    ('hangzhou', '西湖', [
+        ('背包客阿明', '烟雨西湖如同一幅水墨画，骑共享单车环湖一圈很惬意。', 5, 15, []),
+    ]),
+    ('shanghai', '外滩', [
+        ('美食老王', '万国建筑博览群对面就是陆家嘴天际线，夜景必打卡。', 5, 10, []),
+    ]),
 ]

@@ -19,8 +19,24 @@ def _ensure():
 
 
 def suggest(keyword, limit=10):
+    """Trie 前缀匹配返回名称，业务层组装 id/城市，供前端点击直达详情。"""
     _ensure()
-    return _trie.suggest(keyword, limit)
+    names = _trie.suggest(keyword, limit)
+    if not names:
+        return []
+    spots = Spot.query.filter(Spot.name.in_(names)).all()
+    order = {name: i for i, name in enumerate(names)}
+    spots.sort(key=lambda s: order.get(s.name, len(names)))
+    return [
+        {
+            'id': s.id,
+            'name': s.name,
+            'city': s.city.name if s.city else '',
+            'lon': s.lon,
+            'lat': s.lat,
+        }
+        for s in spots
+    ]
 
 
 def spots_in_window(min_lon, min_lat, max_lon, max_lat):

@@ -2,11 +2,14 @@
 
 
 class CommentNode:
-    def __init__(self, comment_id, author, content, ts=None):
+    def __init__(self, comment_id, author, content, ts=None,
+                 rating=5, likes=0):
         self.id = comment_id
         self.author = author
         self.content = content
         self.ts = ts
+        self.rating = rating
+        self.likes = likes
         self.children = []
 
     def to_dict(self):
@@ -14,7 +17,9 @@ class CommentNode:
             'id': self.id,
             'author': self.author,
             'content': self.content,
-            'ts': self.ts,
+            'rating': self.rating,
+            'likes': self.likes,
+            'created_at': self.ts.isoformat() if self.ts else '',
             'children': [c.to_dict() for c in self.children],
         }
 
@@ -25,8 +30,9 @@ class CommentTree:
         self.roots = []
 
     def add_comment(self, comment_id, author, content,
-                    parent_id=None, ts=None):
-        node = CommentNode(comment_id, author, content, ts)
+                    parent_id=None, ts=None, rating=5, likes=0):
+        node = CommentNode(comment_id, author, content, ts,
+                           rating=rating, likes=likes)
         self._nodes[comment_id] = node
         if parent_id is None:
             self.roots.append(node)

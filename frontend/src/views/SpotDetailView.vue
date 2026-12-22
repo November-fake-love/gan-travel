@@ -28,7 +28,8 @@
 
     <el-card class="review-card">
       <template #header>游客点评</template>
-      <ReviewList :reviews="reviews" />
+      <ReviewList :reviews="reviews" :spot-id="route.params.id"
+                  @changed="reload" />
     </el-card>
   </div>
 </template>
@@ -47,6 +48,10 @@ onMounted(async () => {
   spot.value = await getSpotDetail(route.params.id)
   reviews.value = await getReviews(route.params.id)
 })
+
+async function reload() {
+  reviews.value = await getReviews(route.params.id)
+}
 </script>
 
 <style scoped>

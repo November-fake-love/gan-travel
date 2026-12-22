@@ -16,7 +16,7 @@ from models import db, User, City, Spot, Video
 from algorithms import haversine_km
 from data.seed_data import CITIES, SPOTS, VIDEOS
 
-WIKI = 'https://zh.wikipedia.org/wiki/'
+BAIKE = 'https://baike.baidu.com/item/'
 
 
 def build_edges():
@@ -78,7 +78,7 @@ def run():
                     name=name, city_id=city_objs[city_code].id,
                     category=category, tags=tags, lon=lon, lat=lat,
                     description=description, rating=rating,
-                    wiki_url=WIKI + name,
+                    wiki_url=BAIKE + name,
                 ))
 
         db.session.flush()

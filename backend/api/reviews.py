@@ -28,3 +28,11 @@ def like(review_id):
     if result is None:
         return jsonify({'error': 'not found'}), 404
     return jsonify(result)
+
+
+@reviews_bp.route('/<int:review_id>', methods=['DELETE'])
+def remove(review_id):
+    deleted = review_service.delete_review(review_id)
+    if deleted is None:
+        return jsonify({'error': 'not found'}), 404
+    return jsonify({'deleted': deleted})

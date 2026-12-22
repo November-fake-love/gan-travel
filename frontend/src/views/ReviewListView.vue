@@ -26,7 +26,8 @@
 
     <el-card style="margin-top:16px">
       <template #header>全部点评（楼中楼）</template>
-      <ReviewList :reviews="reviews" />
+      <ReviewList :reviews="reviews" :spot-id="spotId"
+                  @changed="loadReviews" />
     </el-card>
   </div>
 </template>
